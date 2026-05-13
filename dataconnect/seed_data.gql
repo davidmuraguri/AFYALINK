@@ -1,0 +1,74 @@
+mutation SeedData @transaction @auth(level: USER, insecureReason: "Seed data operations are only accessible by authenticated users for initial setup.") {
+  user1: user_insert(data: {
+    id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    displayName: "Alice Smith",
+    createdAt: "2024-01-01T10:00:00Z",
+    email: "alice.smith@example.com"
+  })
+  user2: user_insert(data: {
+    id: "f1e2d3c4-b5a6-0987-6543-210fedcba987",
+    displayName: "Bob Johnson",
+    createdAt: "2024-01-02T11:00:00Z",
+    email: "bob.johnson@example.com"
+  })
+  mealLog1: mealLog_insert(data: {
+    userId_expr: "response.user1.id",
+    logDate: "2024-03-08",
+    mealType: "Breakfast",
+    notes: "Oatmeal with berries"
+  })
+  mealLog2: mealLog_insert(data: {
+    userId_expr: "response.user1.id",
+    logDate: "2024-03-08",
+    mealType: "Lunch",
+    notes: "Chicken salad"
+  })
+  foodItem1: foodItem_insert(data: {
+    name: "Oats",
+    calories: 150.0,
+    protein: 5.0,
+    carbohydrates: 27.0,
+    fat: 3.0,
+    servingSizeUnit: "cup",
+    servingSizeValue: 0.5
+  })
+  foodItem2: foodItem_insert(data: {
+    name: "Chicken Breast",
+    calories: 165.0,
+    protein: 31.0,
+    carbohydrates: 0.0,
+    fat: 3.6,
+    servingSizeUnit: "oz",
+    servingSizeValue: 4.0
+  })
+  mealFoodItem1: mealFoodItem_insert(data: {
+    mealLogId_expr: "response.mealLog1.id",
+    foodItemId_expr: "response.foodItem1.id",
+    quantity: 1.0
+  })
+  mealFoodItem2: mealFoodItem_insert(data: {
+    mealLogId_expr: "response.mealLog2.id",
+    foodItemId_expr: "response.foodItem2.id",
+    quantity: 1.0
+  })
+  activityLog1: activityLog_insert(data: {
+    userId_expr: "response.user1.id",
+    activityType: "Running",
+    logDate: "2024-03-08",
+    durationMinutes: 30,
+    intensity: "Moderate",
+    caloriesBurned: 300.0
+  })
+  sleepLog1: sleepLog_insert(data: {
+    userId_expr: "response.user1.id",
+    logDate: "2024-03-08",
+    sleepDurationHours: 7.5,
+    sleepQuality: "Good"
+  })
+  measurementLog1: measurementLog_insert(data: {
+    userId_expr: "response.user1.id",
+    logDate: "2024-03-08",
+    weightKg: 70.5,
+    waistCm: 75.0
+  })
+}

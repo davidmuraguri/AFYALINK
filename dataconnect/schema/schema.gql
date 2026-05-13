@@ -1,0 +1,56 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+  dateOfBirth: Date
+  gender: String
+}
+
+type FoodItem @table {
+  name: String!
+  calories: Float!
+  protein: Float!
+  carbohydrates: Float!
+  fat: Float!
+  servingSizeUnit: String
+  servingSizeValue: Float
+}
+
+type MealLog @table {
+  user: User!
+  logDate: Date!
+  mealType: String!
+  notes: String
+}
+
+type MealFoodItem @table(key: ["mealLog", "foodItem"]) {
+  mealLog: MealLog!
+  foodItem: FoodItem!
+  quantity: Float!
+}
+
+type ActivityLog @table {
+  user: User!
+  activityType: String!
+  logDate: Date!
+  durationMinutes: Int!
+  intensity: String
+  caloriesBurned: Float
+}
+
+type MeasurementLog @table {
+  user: User!
+  logDate: Date!
+  weightKg: Float!
+  waistCm: Float
+  chestCm: Float
+  hipCm: Float
+}
+
+type SleepLog @table {
+  user: User!
+  logDate: Date!
+  sleepDurationHours: Float!
+  sleepQuality: String
+}

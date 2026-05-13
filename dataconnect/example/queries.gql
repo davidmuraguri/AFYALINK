@@ -1,0 +1,58 @@
+mutation AddFoodItem($name: String!, $calories: Float!, $protein: Float!, $carbohydrates: Float!, $fat: Float!, $servingSizeUnit: String, $servingSizeValue: Float) @auth(level: USER) {
+  foodItem_insert(data: {
+    name: $name,
+    calories: $calories,
+    protein: $protein,
+    carbohydrates: $carbohydrates,
+    fat: $fat,
+    servingSizeUnit: $servingSizeUnit,
+    servingSizeValue: $servingSizeValue
+  })
+}
+
+query GetFoodItemsByName($name: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  foodItems(where: {name: {eq: $name}}) {
+    id
+    name
+    calories
+    protein
+    carbohydrates
+    fat
+    servingSizeUnit
+    servingSizeValue
+  }
+}
+
+mutation LogMeal($logDate: Date!, $mealType: String!, $notes: String, $foodItems: [MealFoodItem_Data!]!) @auth(level: USER) {
+  mealLog_insert(data: {
+    userId_expr: "auth.uid",
+    logDate: $logDate,
+    mealType: $mealType,
+    notes: $notes,
+    mealFoodItems_on_mealLog: {
+      insertMany: $foodItems
+    }
+  })
+}
+
+query GetUserMealLogs($startDate: Date!, $endDate: Date!) @auth(level: USER) {
+  mealLogs(where: {
+    userId: {eq_expr: "auth.uid"},
+    logDate: {ge: $startDate, le: $endDate}
+  }, orderBy: [{logDate: DESC}]) {
+    id
+    logDate
+    mealType
+    notes
+    mealFoodItems_on_mealLog {
+      quantity
+      foodItem {
+        name
+        calories
+        protein
+        carbohydrates
+        fat
+      }
+    }
+  }
+}
